@@ -349,6 +349,6 @@ hold on
 grid on
 plot(DFAVARI.dataLength, DFAVARI.std./DFAVARI.fast, 'b', 'LineWidth', 1.2)
 yline(1, 'g', 'LineWidth', 1.2);
-set(gca, 'XScale', 'log', 'YScale', 'log', 'FontSize', 13)
+set(gca, 'XScale', 'log',  'FontSize', 13)
 xlabel('Horizon Length $[Number \: of \: Samples]$', 'Interpreter', 'Latex', 'FontSize', 18)
 ylabel('Ratio of Wall Time $[No \: Units]$', 'Interpreter', 'Latex', 'FontSize', 18)

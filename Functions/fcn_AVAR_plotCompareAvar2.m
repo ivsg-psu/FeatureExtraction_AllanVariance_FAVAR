@@ -121,7 +121,7 @@ set(gca,'XScale','log','YScale','log','FontSize',13)
 legend(name_method1,name_method2,'Location','best','Interpreter','latex','FontSize',13)
 ylabel('Allan Variance $[Unit^2]$','Interpreter','latex','FontSize',18)
 title('(a)','Interpreter','latex','FontSize',18)
-
+ylim([1e-4 1e-1])
 subplot(2,1,2)
 hold on
 grid on
