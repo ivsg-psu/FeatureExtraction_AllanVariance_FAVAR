@@ -1,12 +1,13 @@
 # Review: FAVAR's unattended work of 2026-12-25
 
-*For Sean Brennan, written by Claude. One page with everything to look at: the template change list, the four draft demos, and the check of the saved results.*
+*For Sean Brennan, written by Claude. One page with everything to look at: the template change list, the four draft demos, the check of the saved results, and the switch to the library's functions. Sections 1 to 3 were done before the switch, with FAVAR's own copies.*
 
 ## Review now
 
 1. The four draft demos: run `script_demo_FAVAR` and watch them (section 2).
 2. The README's new parts: installing through the main script, the folders, the demo list.
 3. The one open point in section 1: the old scripts.
+4. Section 4: FAVAR now uses the library's functions.
 
 ## 1. Template v1.10: what changed
 
@@ -25,7 +26,6 @@ The current release was read from the Templates repo on 2026-12-25 (v1.10, boots
 | C9 | `Images/README_IMAGES.md` | new; the thesis figures are named as an exception | template v1.6 | template step |
 
 **Not changed, on purpose**
-- The `fcn_AVAR_` functions: their home is AllanVarianceClassLibrary (D005).
 - `script_AVAR_SpeedOfFAVARalgorithms_DUP.m`: an odd copy whose "ordinary AVAR" timing measures something else. It looks like a trial and could be removed; that is Sean's decision.
 - The older scripts still start with `clear all`, `close all` and `clc`. They are a record of finished work.
 
@@ -78,6 +78,39 @@ Yes, wherever it was checked. The figures were opened hidden and their curves co
 - `is2rsData.fig` was opened but not compared.
 - The `.eps` files, among them the four sliding-window figures, which have no `.fig`.
 - For `favarI_WNandRW.fig`, the samples were sorted with a faster equivalent of `fcn_AVAR_irregular2regularWeightedData`; the two gave identical results on the first 2000 samples.
+
+## 4. The library's functions in place of FAVAR's copies
+
+Sean approved the download at 12:56 AM on 2026-12-25. The standard installer then installed AVAR_2026_12_25 (84 MB on disk) and DebugTools_2026_12_24 (11 MB) in 23 s.
+
+| Function | What happened |
+|---|---|
+| `avar`, `avarI`, `favar`, `favarI`, `dFavar`, `dFavarI`, `irregular2regularWeightedData`, `checkInputsToFunctions` | now from the library; FAVAR's copies are in `Archive/`, off the path |
+| `generateWhiteNoise`, `generateRandomWalk`, `generateIrregularWhiteNoise`, `generateIrregularRandomWalk`, `plotCompareAvar2`, `plotDAVAR`, `plotDAVARrelError` | not in the library under these names; they stay in FAVAR |
+
+**Checked, hidden, with the library installed**
+- Each of the 8 functions is found once, in the library's folder.
+- All 8 test scripts of the functions pass, with the four earlier failing cases switched on, and two new cases: a list with a gap is refused.
+- `fcn_AVAR_favar` gives results identical to the old copy, bit for bit, for five data lengths from 17 to 262,145 samples.
+- The FAVAR-I comparison script runs to its end (with 2^10+1 samples).
+- The main demo runs to its end, with all four demos.
+- Too-short data now gives the explanation, not "Assertion failed" (B002).
+
+**The speed study was not repeated.** The library adds input checks to every call. A short measurement shows what they cost (median time per call, 15 to 375 calls each, on a computer that was busy with other work, so rough):
+
+| Window or data length | FAVAR, old copy | FAVAR, library | D-FAVAR, old copy | D-FAVAR, library |
+|---|---|---|---|---|
+| 17 | 0.004 ms | 0.027 ms | 0.006 ms | 0.029 ms |
+| 257 | 0.011 ms | 0.036 ms | 0.013 ms | 0.040 ms |
+| 4,097 | 0.099 ms | 0.132 ms | 0.025 ms | 0.049 ms |
+| 65,537 | 3.42 ms | 3.42 ms | 0.12 ms | 0.31 ms |
+| 262,145 | 114 ms | 108 ms | 0.90 ms | 2.15 ms |
+
+- **FAVAR:** the saved speed figures still hold for long data; for very short data the checks dominate.
+- **D-FAVAR:** the checks look at the whole window at every sample, so at the longest window a call takes about 2.4 times as long as before. It is still about 50 times faster than FAVAR there; with the old copies it was about 127 times. So `dfavarVSfavar.fig` describes the method, not the library's default speed.
+- The library's functions skip the checks when -1 is given as the last input. That was read in the code, not timed.
+
+**Found on the way:** `fcn_AVAR_avarI` and `fcn_AVAR_irregular2regularWeightedData` make DebugTools print two warnings about input-type names, also in the demo of irregular samples. The results are right. Sent to the library as REQ_FAVAR_W011.
 
 ## Open questions
 

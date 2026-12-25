@@ -28,6 +28,8 @@
 % 2026_12_25 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
 % - First write of this script: the repo follows IVSG template v1.10, with
 %   % a menu of four draft demos
+% - The Allan variance functions come from AllanVarianceClassLibrary
+%   % (dependencies.json); FAVAR's old copies are in Archive, off the path
 
 % TO-DO:
 %

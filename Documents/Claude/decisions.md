@@ -52,3 +52,7 @@ Affects: W002, W007.
 ## D009 · 2026-12-25 00:11 ET · Sean Brennan (clicked in this repo's chat)
 "(B) Keep them in": the release download includes the two 51 MB data files.  ← Q006
 Affects: W002.
+
+## D010 · 2026-12-25 00:56 ET · Sean Brennan (clicked in this repo's chat)
+"Yes, download both": Claude may run the IVSG installer to download AVAR_2026_12_25 and DebugTools.
+Affects: W007, Utilities/.

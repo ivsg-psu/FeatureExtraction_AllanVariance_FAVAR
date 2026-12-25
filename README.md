@@ -48,7 +48,7 @@ The ordinary method computes every average again from the raw data, which is slo
    script_demo_FAVAR
    ```
 
-   It puts the repo's folders on the MATLAB path, for this session, and opens a menu of short demos. Click a demo or type its number; press q to close the menu.
+   The first run downloads the libraries listed under Dependencies (about 100 MB on disk) into the `Utilities` folder, so it needs an internet connection. Every run puts the folders on the MATLAB path, for this session, and opens a menu of short demos. Click a demo or type its number; press q to close the menu.
 
 4. Confirm that it works:
 
@@ -60,21 +60,26 @@ The ordinary method computes every average again from the raw data, which is slo
 
 ### Dependencies
 
-None: `dependencies.json` is an empty list, so the main script installs nothing and needs no internet connection.
+- [AllanVarianceClassLibrary](https://github.com/ivsg-psu/FeatureExtraction_AllanVariance_AllanVarianceClassLibrary), listed in `dependencies.json`. It holds the Allan variance functions themselves. Release AVAR_2026_12_25 or newer is needed: older ones have errors.
+- [DebugTools](https://github.com/ivsg-psu/Errata_Tutorials_DebugTools), which the installer always adds. The library uses it to check inputs.
 
 ## Repo Structure
 
 - `script_demo_FAVAR.m`: the main script. Run it first.
 - `DemoScripts/`: the demos in its menu.
-- `Functions/`: all functions, their test scripts, and the scripts that made the figures.
+- `Functions/`: the functions that make and plot test signals, the test scripts, and the scripts that made the figures.
 - `Data/`: saved results that the plotting script and the speed demo load, described in `Data/README_DATA.md`. Two of these files are about 51 MB each.
 - `Images/`: the thesis figures, as MATLAB `.fig` files and `.eps` files, and the pictures used in the documents.
 - `Documents/`: an explanation of each demo, and working notes and records.
-- `Installer/`: the standard IVSG installer, a copy from DebugTools. It is not used while the list of dependencies is empty.
+- `Installer/`: the standard IVSG installer, a copy from DebugTools.
+- `Utilities/`: made by the installer; holds the libraries. Not part of the repo.
+- `Archive/`: old copies of functions that now come from the library. Do not add it to the path.
 
 ## Functions
 
 ### Core functions
+
+These come from the AllanVarianceClassLibrary:
 
 - `fcn_AVAR_favar`: Allan variance of regular samples, by the fast method.
 - `fcn_AVAR_favarI`: the same for irregular samples that were first sorted into regular time intervals with weights.
@@ -83,11 +88,11 @@ None: `dependencies.json` is an empty list, so the main script installs nothing 
 
 ### Supporting functions
 
-- `fcn_AVAR_irregular2regularWeightedData`: sorts irregular samples into regular time intervals. It returns the mean and the number of samples (the weight) of each interval.
+- `fcn_AVAR_irregular2regularWeightedData` (from the library): sorts irregular samples into regular time intervals. It returns the mean and the number of samples (the weight) of each interval.
 - `fcn_AVAR_generateWhiteNoise`, `fcn_AVAR_generateRandomWalk`: make regularly sampled test signals.
 - `fcn_AVAR_generateIrregularWhiteNoise`, `fcn_AVAR_generateIrregularRandomWalk`: make irregularly sampled test signals.
 - `fcn_AVAR_plotCompareAvar2`, `fcn_AVAR_plotDAVAR`, `fcn_AVAR_plotDAVARrelError`: plot the results.
-- `fcn_AVAR_checkInputsToFunctions`: checks inputs for the other functions.
+- `fcn_AVAR_checkInputsToFunctions` (from the library): checks inputs for the other functions.
 - `fcn_FAVAR_demoPanels`, `fcn_FAVAR_demoMenu`, `fcn_FAVAR_demoIcon`: play the demos. They are copies from the IVSG template.
 
 Type `help fcn_AVAR_favar` (or any other name) to see a function's inputs and outputs.
@@ -140,10 +145,12 @@ White noise dominates on the left, where the curve falls; the random walk domina
 
 ## Known Limits
 
-- **Data length:** the fast methods need 2^p + 1 samples. `fcn_AVAR_favar` does not check this. `fcn_AVAR_favarI` cuts the data to fit, and then also replaces the list of intervals, with only a warning.
-- **List of intervals:** use 1, 2, 4, 8, ... without gaps, starting at 1. Tested on 2026-12-24: a list that starts at 4 gives wrong numbers from `fcn_AVAR_favar` and `fcn_AVAR_favarI` with no message, and a list that does not start at 1 stops `fcn_AVAR_dFavar` and `fcn_AVAR_dFavarI` with an error.
+- **Data length:** the fast methods need 2^p + 1 samples. `fcn_AVAR_favar` and `fcn_AVAR_favarI` cut other data to fit, and then also replace your list of intervals; the warning names only the data.
+- **List of intervals:** each must be twice the one before, such as 1, 2, 4, 8. The list may start at any power of 2. A list with a gap is refused with a message.
+- **Speed:** the library checks its inputs at every call, which adds about 0.03 ms for short data. For `fcn_AVAR_dFavar` with long windows it can more than double the time of a call, which is still far less than computing the window again. The saved timings were made before these checks were added.
+- **Warnings about a "type text":** the functions for irregular samples may print two such warnings from DebugTools. They do not affect the results.
 
-These functions are shared with the AllanVarianceClassLibrary repo, where fixes to them are made.
+Errors in the core functions are fixed in the AllanVarianceClassLibrary repo.
 
 ## License
 
@@ -151,7 +158,8 @@ Distributed under the MIT License. See `LICENSE` for more information.
 
 ## Release Versions
 
-- `FAVAR_2026_12_25`: first release. The six Allan variance functions, their supporting functions, and tests of the four fast ones. It still has the errors with incomplete lists of intervals described under [Known Limits](#known-limits); the fixes are planned for the next release.
+- `FAVAR_2026_12_25b`: correct results for every accepted list of intervals. The core functions come from AllanVarianceClassLibrary, installed by the new main script `script_demo_FAVAR`, which also has four draft demos.
+- `FAVAR_2026_12_25`: first release. The six Allan variance functions, their supporting functions, and tests of the four fast ones. Do not use it with a list of intervals that starts above 2 or has a gap: it gives wrong numbers with no message.
 
 ## Contact
 

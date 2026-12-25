@@ -12,10 +12,14 @@
 % 2026_12_24 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
 % - In script_test_fcn_AVAR_favar
 %   % * First version
+%
+% 2026_12_25 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - In script_test_fcn_AVAR_favar
+%   % * The function now comes from AllanVarianceClassLibrary, release
+%   %   AVAR_2026_12_25: BUG case 90001 switched on, 90002 added
 
 % TO-DO:
-% - Turn on BUG case 90001 when a fixed fcn_AVAR_favar arrives from
-%   AllanVarianceClassLibrary, the home of this function
+% - (fill in items here)
 
 %% Set up the workspace
 close all
@@ -74,15 +78,15 @@ assert(max(abs(allan_variance_fast./allan_variance_ordinary - 1)) < 1e-9);
 fprintf(1,'Case 20004 passed\n');
 
 %% Fast mode tests start here
-% None: this function has no fast mode.
+% None here: fast mode (figure number -1) belongs to the library's tests.
 
 %% BUG cases start here
-%% BUG case 90001: a list that starts at 4 gives wrong values, no message
+%% BUG case 90001: a list that starts at 4 gave wrong values, no message
 % The function builds each window mean from the one half as long. When the
-% list starts at 4, the means of length 2 were never made.
-% Switched off because it fails today (2026_12_24: largest relative error
-% 1.15). The fix belongs to AllanVarianceClassLibrary.
-if 1==0
+% list started at 4, the means of length 2 were never made. It failed on
+% 2026_12_24 (largest relative error 1.15) and is fixed in
+% AllanVarianceClassLibrary, release AVAR_2026_12_25.
+if 1==1
     rng(3);
     data = randn(2^8 + 1,1);
     list_of_correlation_intervals = [4; 8; 16];
@@ -91,11 +95,27 @@ if 1==0
     allan_variance_ordinary = fcn_AVAR_avar(data, list_of_correlation_intervals);
     largest_relative_error  = max(abs(allan_variance_fast./allan_variance_ordinary - 1));
     assert(largest_relative_error < 1e-9);
+    fprintf(1,'Case 90001 passed\n');
+end
+
+%% BUG case 90002: a list with a gap is refused
+% Until AVAR_2026_12_25, a list such as 1, 2, 8 gave wrong values with no
+% message. Now the function prints what is wrong and gives no result.
+if 1==1
+    data = randn(2^8 + 1,1);
+    flag_was_refused = false;
+    try
+        allan_variance = fcn_AVAR_favar(data, [1; 2; 8; 16]);
+    catch
+        flag_was_refused = true;
+    end
+    assert(flag_was_refused);
+    fprintf(1,'Case 90002 passed\n');
 end
 
 %% Fail conditions
 if 1==0
-    % None yet: the function does not check its inputs.
+    % None here: wrong inputs belong to the library's tests.
 end
 
 %% Functions follow

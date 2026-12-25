@@ -1,5 +1,5 @@
 # Work queue: FAVAR   (updated 2026-12-25)
-Next IDs: Q007 · S001 · W011 · D010 · T001 · B003 · L001 · R001
+Next IDs: Q007 · S001 · W012 · D011 · T001 · B003 · L001 · R001
 <!-- Kit v0.9. The kit's startup hook shows Claude this file from the top down to the Item notes, Finished or Done section, each line cut at about 260 characters: keep the important parts near the top, and every card shown (the start-up text ends with "cut for length" when it is not; long sections go below Item notes). The priorities are cards: skill session-handoff and its cards.md (template, fields, rules; Kit W084). Claude updates the ID ledger in the same edit that assigns an ID. -->
 
 ## Goals
@@ -15,24 +15,24 @@ Next IDs: Q007 · S001 · W011 · D010 · T001 · B003 · L001 · R001
 - **Interval list**: the averaging lengths, in samples, that the caller asks for: 1, 2, 4, ...
 
 ## Priorities
-*As of: 2026-12-25 00:52*
+*As of: 2026-12-25 01:00*
 *One card per open W- or T-item, ranked in the user's order (#1 first). Status is Now, Waiting, Paused, Blocked or Someday; Next by is the user's first name, Claude, or a repo. Fields and rules: skill session-handoff, cards.md.*
 
 ### #1 FAVAR uses the library's fixed functions in place of its own copies
-*AllanVarianceClassLibrary released the fixes for B001 and B002 as AVAR_2026_12_25, and is public now. Its files are to be put in the shared requests folder; the folder was still empty at 12:52 AM.*
+*Done on the branch: the library's release AVAR_2026_12_25 is installed and used, the eight old copies are in Archive/, and the four earlier failing cases pass. The second release's notes are written.*
 - **Status:** Waiting
 - **Goal:** G2
-- **What:** Compare the copies with the release, list the library in `dependencies.json`, stop using the copies, switch on the four BUG cases, prepare a second release.
+- **What:** Sean merges the branch, then publishes the second release, FAVAR_2026_12_25b.
 - **Why:** The first release gives wrong numbers with no message for lists that start at 4.
-- **How:** The functions the library does not have (`fcn_AVAR_generateWhiteNoise`, `fcn_AVAR_generateRandomWalk`) stay here. The copies move out of the path with `git mv`; nothing is deleted.
-- **Then:** Sean merges, and publishes the second release.
-- **Next by:** AllanVarianceClassLibrary
-- **Next:** Fill the shared folder; or Sean's yes to the download, whichever comes first.
-- **Sean's part:** Light: run `script_demo_FAVAR` once (it downloads the library), then merge.
-- **Duration:** Claude 20 min, Sean 10 min
-- **Can start:** when the files are there
-- **Waits on:** the library's files, or Sean's yes to the download
-- **As of:** 2026-12-25 00:52
+- **How:** `Documents/Documentation_FAVAR_Review_2026-12-25.md`, section 4. Merge message and release notes: the last message in this repo's chat.
+- **Then:** Claude checks both on GitHub and closes B001 and B002.
+- **Next by:** Sean
+- **Next:** Merge, then release. Holds until Sean is back (unattended rules, 2026-12-25).
+- **Sean's part:** Light: one merge, one release.
+- **Duration:** Sean 10 min
+- **Can start:** now
+- **Waits on:** Sean's merge and release
+- **As of:** 2026-12-25 01:00
 - **ID:** W007
 
 ### #2 The repo follows IVSG template v1.10
@@ -69,9 +69,25 @@ Next IDs: Q007 · S001 · W011 · D010 · T001 · B003 · L001 · R001
 - **As of:** 2026-12-25 00:52
 - **ID:** W009
 
+### #4 The library's input checks print no warnings
+*With AVAR_2026_12_25, `fcn_AVAR_avarI` makes DebugTools print two warnings about input-type names, also in the demo of irregular samples. The results are right.*
+- **Status:** Blocked
+- **Goal:** G1
+- **What:** A later library release with input-type names that DebugTools reads.
+- **Why:** A user may take the warnings for an error in their own data.
+- **How:** Sent as request REQ_FAVAR_W011.
+- **Then:** The next install brings the fix by itself; Claude checks the demo.
+- **Next by:** AllanVarianceClassLibrary
+- **Next:** Answer the request with a receipt.
+- **Sean's part:** Unattended: nothing here.
+- **Duration:** Claude 5 min, after the library's release
+- **Can start:** when the library has released the fix
+- **Waits on:** AllanVarianceClassLibrary: REQ_FAVAR_W011
+- **As of:** 2026-12-25 01:00
+- **ID:** W011
+
 ## Set aside for Sean
 *Steps that would prompt or need Sean's decision, collected during the unattended work of 2026-12-25.*
-- **The first install of the library:** `script_demo_FAVAR` will download AVAR_2026_12_25 and DebugTools once the library is listed. Claude does not start a download without Sean's own yes in this repo's chat.
 - **An odd old script:** `Functions/script_AVAR_SpeedOfFAVARalgorithms_DUP.m` looks like a trial copy (its "ordinary AVAR" timing measures something else). Keep or remove?
 
 ## Waiting on the user
@@ -86,8 +102,8 @@ Next IDs: Q007 · S001 · W011 · D010 · T001 · B003 · L001 · R001
 
 ## Bugs (open)
 *Full B-items are kept here until closed (skill debugging).*
-- **B001 Interval lists that skip the first steps fail** (found by Claude, confirmed by test 2026-12-24). Symptom: a list starting at 4 gives wrong values with no message (`fcn_AVAR_favar` 115 % off, `fcn_AVAR_favarI` 114 %); a list not starting at 1 stops `fcn_AVAR_dFavar` and `fcn_AVAR_dFavarI` with "Unrecognized function or variable". Expected: right values, or a clear message. Repro: BUG case 90001 in each of the four test scripts. Status: with AllanVarianceClassLibrary (W007).
-- **B002 FAVAR-I's input check hides its own explanation** (found by Claude, confirmed by test 2026-12-24). Symptom: with the check switched on (it is off), short data gives "Assertion failed.". Expected: the explanation. Cause: `fcn_AVAR_favarI.m:69` expects "N >= 5", `fcn_AVAR_checkInputsToFunctions.m:229` says "N >= 3". Status: with AllanVarianceClassLibrary (W007).
+- **B001 Interval lists that skip the first steps fail** (found by Claude, confirmed by test 2026-12-24). Symptom: a list starting at 4 gives wrong values with no message (`fcn_AVAR_favar` 115 % off, `fcn_AVAR_favarI` 114 %); a list not starting at 1 stops `fcn_AVAR_dFavar` and `fcn_AVAR_dFavarI` with "Unrecognized function or variable". Expected: right values, or a clear message. Repro: BUG case 90001 in each of the four test scripts. Status: fixed on the branch by using AVAR_2026_12_25; all four cases pass, and a list with a gap is refused (case 90002). Closes with the merge of W007.
+- **B002 FAVAR-I's input check hides its own explanation** (found by Claude, confirmed by test 2026-12-24). Symptom: with the check switched on (it is off), short data gives "Assertion failed.". Expected: the explanation. Cause: `fcn_AVAR_favarI.m:69` expects "N >= 5", `fcn_AVAR_checkInputsToFunctions.m:229` says "N >= 3". Status: fixed on the branch by using AVAR_2026_12_25 (2 samples now print the explanation). Closes with the merge of W007.
 
 ## Rules learned (to place into the kit)
 *`L### (<who>, YYYY-MM-DD HH:MM) "<their words>" → proposed layer: global / skill / project`*

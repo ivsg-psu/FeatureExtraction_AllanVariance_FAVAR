@@ -13,10 +13,14 @@
 % 2026_12_24 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
 % - In script_test_fcn_AVAR_dFavarI
 %   % * First version
+%
+% 2026_12_25 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - In script_test_fcn_AVAR_dFavarI
+%   % * The function now comes from AllanVarianceClassLibrary, release
+%   %   AVAR_2026_12_25: BUG case 90001 switched on
 
 % TO-DO:
-% - Turn on BUG case 90001 when a fixed fcn_AVAR_dFavarI arrives from
-%   AllanVarianceClassLibrary, the home of this function
+% - (fill in items here)
 
 %% Set up the workspace
 close all
@@ -64,15 +68,15 @@ assert(largest_relative_error < 1e-9);
 fprintf(1,'Case 20001 passed\n');
 
 %% Fast mode tests start here
-% None: this function has no fast mode.
+% None here: fast mode (figure number -1) belongs to the library's tests.
 
 %% BUG cases start here
-%% BUG case 90001: a list that does not start at 1 stops the second call
-% The variables that hold the window means are first set in the step for
-% interval 1, so without that step they do not exist.
-% Switched off because it fails today (2026_12_24: "Unrecognized function or
-% variable 'sub_weight_front'"). The fix belongs to AllanVarianceClassLibrary.
-if 1==0
+%% BUG case 90001: a list that does not start at 1 stopped the second call
+% The variables that hold the window means were first set in the step for
+% interval 1, so without that step they did not exist. It failed on
+% 2026_12_24 ("Unrecognized function or variable 'sub_weight_front'") and is
+% fixed in AllanVarianceClassLibrary, release AVAR_2026_12_25.
+if 1==1
     rng(3);
     signal  = randn(18,1);
     weights = ones(18,1);
@@ -83,11 +87,12 @@ if 1==0
     updated    = fcn_AVAR_dFavarI(signal, weights, list_of_correlation_intervals);
     recomputed = fcn_AVAR_avar(signal(2:end), list_of_correlation_intervals);
     assert(max(abs(updated./recomputed - 1)) < 1e-9);
+    fprintf(1,'Case 90001 passed\n');
 end
 
 %% Fail conditions
 if 1==0
-    % None yet: the function does not check its inputs.
+    % None here: wrong inputs belong to the library's tests.
 end
 
 %% Functions follow

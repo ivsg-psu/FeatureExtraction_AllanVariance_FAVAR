@@ -1,10 +1,10 @@
-# Handoff — 2026-12-25 00:52 ET
-Was doing: unattended work of 2026-12-25 (the Kit's UNATTENDED_2026-12-25.md). W008 (template v1.10), W009 (four draft demos) and W010 (saved results) are done and pushed; W007 (use the library's fixed functions) waits for its files.
-Files touched (uncommitted): none after the commit on branch claude/2026-12-25-library-fixes (see git log).
+# Handoff — 2026-12-25 01:02 ET
+Was doing: the unattended plan of 2026-12-25; finished. W007 (the library's functions in place of the copies), W008 (template v1.10), W009 (four draft demos) and W010 (saved results) are on branch claude/2026-12-25-library-fixes, pushed, waiting for Sean.
+Files touched (uncommitted): none after the commit (see git log).
 Running now: nothing
-Next step: when `_Shared_AVAR_2026_12_25` in the shared requests folder is filled, or Sean says yes to the download: do W007 as its card says, run the full test suite once, write the second release's notes and one merge message.
+Next step: after Sean's merge and release of FAVAR_2026_12_25b, check both with `git fetch origin` and `gh release list`, close W007, W008, B001 and B002. Change the demos as Sean says (W009).
 Open questions: none
-Waiting on the user: review of W008 and W009; "Set aside for Sean" in the work queue. No merge or release until Sean is back.
-Gotchas found this session: the library lacks fcn_AVAR_generateWhiteNoise and fcn_AVAR_generateRandomWalk, so those stay here; its checker must come from the same release as its functions.
+Waiting on the user: review page `Documents/Documentation_FAVAR_Review_2026-12-25.md`; the merge, then the release; the item under "Set aside for Sean". Waiting on AllanVarianceClassLibrary: REQ_FAVAR_W011 (warnings)
+Gotchas found this session: the tests need the library, so run script_demo_FAVAR first; Archive/ must stay off the path; the library's input checks make D-FAVAR about 2.4 times slower per call at the longest window.
 Commit message ready: none pending
 Context not carried over: none
