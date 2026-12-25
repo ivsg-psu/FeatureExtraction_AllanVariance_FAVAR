@@ -132,7 +132,7 @@ Distributed under the MIT License. See `LICENSE` for more information.
 
 ## Release Versions
 
-No release has been published yet.
+- `FAVAR_2026_12_25`: first release. The six Allan variance functions, their supporting functions, and tests of the four fast ones. It still has the errors with incomplete lists of intervals described under [Known Limits](#known-limits); the fixes are planned for the next release.
 
 ## Contact
 

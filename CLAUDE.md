@@ -18,7 +18,7 @@
 ## Purpose
 MATLAB functions that compute Allan variance quickly (FAVAR, "Fast Allan Variance"): a recursive method for data whose length is a power of 2 plus 1, with versions for irregularly sampled data and for a sliding window, plus the ordinary slow versions to compare against (from Functions/fcn_AVAR_favar.m:4, fcn_AVAR_favarI.m:5, fcn_AVAR_dFavar.m:4, fcn_AVAR_avar.m:4).
 The plotting script makes the figures of the "Fast Allan Variance" chapter of Satya Prasad's thesis (from Functions/script_AVAR_plotsForFAVAR.m:3).
-**State:** `README.md` was rewritten from the code on 2026-12-24. No GitHub release yet (`gh release list`, 2026-12-25; W002).
+**State:** `README.md` was rewritten from the code on 2026-12-24. First release: `FAVAR_2026_12_25`, prepared 2026-12-25; check with `gh release list` that it is published (W002). It has the known errors of B001.
 **Shared functions are not fixed here:** the home of every `fcn_AVAR_` function is AllanVarianceClassLibrary; a confirmed error goes there as a request (D005).
 
 ## Start here

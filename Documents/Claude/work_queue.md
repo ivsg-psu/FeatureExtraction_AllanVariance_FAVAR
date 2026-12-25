@@ -1,5 +1,5 @@
 # Work queue: FAVAR   (updated 2026-12-25)
-Next IDs: Q005 · S001 · W008 · D008 · T001 · B003 · L001 · R001
+Next IDs: Q007 · S001 · W008 · D010 · T001 · B003 · L001 · R001
 <!-- Kit v0.9. The kit's startup hook shows Claude this file from the top down to the Item notes, Finished or Done section, each line cut at about 260 characters: keep the important parts near the top, and every card shown (the start-up text ends with "cut for length" when it is not; long sections go below Item notes). The priorities are cards: skill session-handoff and its cards.md (template, fields, rules; Kit W084). Claude updates the ID ledger in the same edit that assigns an ID. -->
 
 ## Goals
@@ -15,24 +15,24 @@ Next IDs: Q005 · S001 · W008 · D008 · T001 · B003 · L001 · R001
 - **Interval list**: the averaging lengths, in samples, that the caller asks for: 1, 2, 4, ...
 
 ## Priorities
-*As of: 2026-12-25 00:04*
+*As of: 2026-12-25 00:11*
 *One card per open W- or T-item, ranked in the user's order (#1 first). Status is Now, Waiting, Paused, Blocked or Someday; Next by is the user's first name, Claude, or a repo. Fields and rules: skill session-handoff, cards.md.*
 
 ### #1 The library has a first GitHub release
-*There is none, so an installer that lists this repo stops. The README and the FAVAR against AVAR tests are merged. The code still gives wrong numbers for some interval lists (B001); the library's fix is written but not released.*
+*There is none, so an installer that lists this repo stops. Sean chose to release now (D008), before the library's fixes; the notes name the interval-list errors (B001). The name is FAVAR_2026_12_25.*
 - **Status:** Waiting
 - **Goal:** G1
 - **What:** Publish a full release (not a pre-release).
 - **Why:** Without one, the installer of any repo that lists this library stops.
 - **How:** Claude prepares the release name and notes; Sean makes the release on GitHub.
-- **Then:** Other repos can list this one as a dependency.
-- **Next by:** Claude
-- **Next:** Once the fixed functions are here, tested and merged, prepare the release name and notes (D007).
-- **Sean's part:** Light: paste the notes into GitHub.
-- **Duration:** Claude 5 min, Sean 5 min
-- **Can start:** after the library's fixes are merged here (W007)
-- **Waits on:** W007, the library's fixes
-- **As of:** 2026-12-25 00:04
+- **Then:** Other repos can list this one as a dependency; Claude checks with `gh release list`.
+- **Next by:** Sean
+- **Next:** Merge branch `claude/2026-12-25-compare-script`, then publish the release from `main`.
+- **Sean's part:** Light: one merge, then paste the notes into GitHub.
+- **Duration:** Sean 5 min
+- **Can start:** now
+- **Waits on:** Sean's merge and release
+- **As of:** 2026-12-25 00:11
 - **ID:** W002
 
 ### #2 The shared functions' confirmed errors are fixed in their home library
@@ -42,7 +42,7 @@ Next IDs: Q005 · S001 · W008 · D008 · T001 · B003 · L001 · R001
 - **What:** Get a release of AllanVarianceClassLibrary with the fixes.
 - **Why:** A wrong interval list gives wrong numbers with no message.
 - **How:** Sent as a request, since shared functions are not fixed here (D005).
-- **Then:** Claude brings the fixed functions here and switches on the four BUG cases.
+- **Then:** Claude brings the fixed functions here, switches on the four BUG cases, and prepares a second release.
 - **Next by:** AllanVarianceClassLibrary
 - **Next:** Release the fixes, then add Done to the receipt.
 - **Sean's part:** Light: merge and release in the library's own session.
