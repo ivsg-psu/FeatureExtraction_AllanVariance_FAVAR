@@ -17,6 +17,7 @@
 % - In script_test_fcn_AVAR_favarI
 %   % * The function now comes from AllanVarianceClassLibrary, release
 %   %   AVAR_2026_12_25: BUG case 90001 switched on, 90002 added
+%   % * BUG cases 90003 to 90005 added, for AVAR_2026_12_25b
 
 % TO-DO:
 % - (fill in items here)
@@ -105,6 +106,48 @@ if 1==1
     end
     assert(flag_was_refused);
     fprintf(1,'Case 90002 passed\n');
+end
+
+%% BUG case 90003: the list is kept when the data is cut to fit
+% 20 samples are cut to 17. Until AVAR_2026_12_25b, the function then also
+% replaced the list of intervals by its own, longer one.
+if 1==1
+    data = (1:20)';
+    allan_variance = fcn_AVAR_favarI(data, ones(20,1), [1; 2]);
+    assert(isequal(size(allan_variance), [2 1]));
+    assert(max(abs(allan_variance - [0.5; 2])) < 1e-12);
+    fprintf(1,'Case 90003 passed\n');
+end
+
+%% BUG case 90004: AVAR-I refuses correlation times that do not increase
+% Until AVAR_2026_12_25b, fcn_AVAR_avarI accepted a list such as 2 s, 1 s.
+if 1==1
+    data = (1:17)';
+    time_stamps = (0:16)';                   % one sample per second [s]
+    flag_was_refused = false;
+    try
+        allan_variance = fcn_AVAR_avarI(data, time_stamps, [2; 1], 1, 0, 16);
+    catch
+        flag_was_refused = true;
+    end
+    assert(flag_was_refused);
+    fprintf(1,'Case 90004 passed\n');
+end
+
+%% BUG case 90005: correct inputs give no warning
+% With AVAR_2026_12_25, DebugTools warned about the names of input types,
+% although the inputs and the results were right.
+if 1==1
+    data = (1:17)';
+    time_stamps = (0:16)';                   % one sample per second [s]
+    clear fcn_DebugTools_checkInputsToFunctions % it warns only once per session, so let it forget
+    lastwarn('');                            % forget any earlier warning
+    [interval_means, interval_weights] = fcn_AVAR_irregular2regularWeightedData(data, time_stamps, 1, 0, 16);
+    allan_variance = fcn_AVAR_avarI(data, time_stamps, [1; 2], 1, 0, 16);
+    assert(isempty(lastwarn));
+    assert(isequal(interval_means, data) && all(interval_weights == 1));
+    assert(max(abs(allan_variance - [0.5; 2])) < 1e-12);
+    fprintf(1,'Case 90005 passed\n');
 end
 
 %% Fail conditions

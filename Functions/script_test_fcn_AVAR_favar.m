@@ -17,6 +17,7 @@
 % - In script_test_fcn_AVAR_favar
 %   % * The function now comes from AllanVarianceClassLibrary, release
 %   %   AVAR_2026_12_25: BUG case 90001 switched on, 90002 added
+%   % * BUG cases 90003 and 90004 added, for AVAR_2026_12_25b
 
 % TO-DO:
 % - (fill in items here)
@@ -111,6 +112,31 @@ if 1==1
     end
     assert(flag_was_refused);
     fprintf(1,'Case 90002 passed\n');
+end
+
+%% BUG case 90003: the list is kept when the data is cut to fit
+% 20 samples are cut to 17. Until AVAR_2026_12_25b, the function then also
+% replaced the list of intervals by its own, longer one.
+if 1==1
+    data = (1:20)';
+    allan_variance = fcn_AVAR_favar(data, [1; 2]);
+    assert(isequal(size(allan_variance), [2 1]));
+    assert(max(abs(allan_variance - [0.5; 2])) < 1e-12);
+    fprintf(1,'Case 90003 passed\n');
+end
+
+%% BUG case 90004: an interval too long for the data gives NaN
+% With 17 samples, 8 is the longest interval that fits. Until
+% AVAR_2026_12_25b, 16 gave 0, which could be taken for a real result.
+if 1==1
+    data = (1:17)';
+    list_of_correlation_intervals = [1; 2; 4; 8; 16];
+    allan_variance_fast     = fcn_AVAR_favar(data, list_of_correlation_intervals);
+    allan_variance_ordinary = fcn_AVAR_avar(data, list_of_correlation_intervals);
+    assert(max(abs(allan_variance_fast(1:4) - [0.5; 2; 8; 32])) < 1e-12);
+    assert(isnan(allan_variance_fast(5)));
+    assert(isnan(allan_variance_ordinary(5)));
+    fprintf(1,'Case 90004 passed\n');
 end
 
 %% Fail conditions

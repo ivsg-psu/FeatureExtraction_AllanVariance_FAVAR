@@ -53,7 +53,7 @@ The older scripts start with `clear all`, `close all`, `clc`, so never in the us
 
 ## Related repos
 - Change requests to any repo go to the shared folder `%USERPROFILE%\Desktop\Claude\Requests\<that repo>\`, never into that repo (skill `change-requests`, KIT-D052).   <!-- kit line: update_repo_kit.ps1 keeps it current -->
-- AllanVarianceClassLibrary: the home of the shared `fcn_AVAR_` functions (D005), used through its release, AVAR_2026_12_25 or newer (from dependencies.json). Open request: REQ_FAVAR_W011.
+- AllanVarianceClassLibrary: the home of the shared `fcn_AVAR_` functions (D005), used through its release, AVAR_2026_12_25b or newer (repo from dependencies.json).
 - DebugTools: installed with it; the library's functions call it, FAVAR's own do not (from a search of Functions/).
 - MAFilter, FIRandIIRfilters: not mentioned in the code (from a search of Functions/).
 
@@ -70,6 +70,6 @@ The older scripts start with `clear all`, `close all`, `clc`, so never in the us
 - `script_AVAR_SpeedOfFAVARalgorithms_DUP` is not a plain copy: its "standard AVAR" timing measures a mean-square calculation instead, and its first save is commented out (from its lines 55-66).
 - `dFavar` and `dFavarI` keep their state between calls: `clear` the function before each new data set. The first call takes 2^p + 1 samples, later calls one more (the sample that leaves the window) (from Functions/fcn_AVAR_dFavar.m:33; script_AVAR_plotsForFAVAR.m:291-300).
 - Interval lists: each twice the one before, starting at any power of 2; a list with a gap prints a message and then stops, since no output is set (test case 90002).
-- An interval longer than (N - 1)/2 gives 0 from `favar` and `avar` with no message, NaN from `favarI` (run 2026-12-25 with AVAR_2026_12_25; the library has a fix, not released yet).
-- `favar` and `favarI` trim data of another length and then replace the caller's list of intervals; the warning names only the data (from the library's fcn_AVAR_favar.m).
+- An interval longer than (N - 1)/2 gives NaN, and `favar` and `favarI` cut data of another length but keep the list of intervals: both only from AVAR_2026_12_25b on (test cases 90003 and 90004). With the older release those cases fail: run `script_demo_FAVAR` to install the newest.
+- The library has test scripts with the same names as four here (`script_test_fcn_AVAR_favar` and so on). The main demo puts FAVAR's folders in front, so FAVAR's run; a path set by hand can run the library's without a sign of it (seen 2026-12-25).
 - The noise functions use `normrnd`, which needs the Statistics and Machine Learning Toolbox (from Functions/fcn_AVAR_generateWhiteNoise.m:110; MATLAB's own dependency report, 2026-12-24).

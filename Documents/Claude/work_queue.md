@@ -15,11 +15,11 @@ Next IDs: Q007 · S001 · W012 · D011 · T001 · B003 · L001 · R001
 - **Interval list**: the averaging lengths, in samples, that the caller asks for: 1, 2, 4, ...
 
 ## Priorities
-*As of: 2026-12-25 01:00*
+*As of: 2026-12-25 01:31*
 *One card per open W- or T-item, ranked in the user's order (#1 first). Status is Now, Waiting, Paused, Blocked or Someday; Next by is the user's first name, Claude, or a repo. Fields and rules: skill session-handoff, cards.md.*
 
 ### #1 FAVAR uses the library's fixed functions in place of its own copies
-*Done on the branch: the library's release AVAR_2026_12_25 is installed and used, the eight old copies are in Archive/, and the four earlier failing cases pass. The second release's notes are written.*
+*Done on the branch: the functions come from the library, the eight old copies are in Archive/, and all test cases pass on the library's newest release, AVAR_2026_12_25b. The second release's notes are written.*
 - **Status:** Waiting
 - **Goal:** G2
 - **What:** Sean merges the branch, then publishes the second release, FAVAR_2026_12_25b.
@@ -27,12 +27,12 @@ Next IDs: Q007 · S001 · W012 · D011 · T001 · B003 · L001 · R001
 - **How:** `Documents/Documentation_FAVAR_Review_2026-12-25.md`, section 4. Merge message and release notes: the last message in this repo's chat.
 - **Then:** Claude checks both on GitHub and closes B001 and B002.
 - **Next by:** Sean
-- **Next:** Merge, then release. Holds until Sean is back (unattended rules, 2026-12-25).
-- **Sean's part:** Light: one merge, one release.
+- **Next:** Run `script_demo_FAVAR` once, merge, then release. Holds until Sean is back (unattended rules, 2026-12-25).
+- **Sean's part:** Light: one run, one merge, one release.
 - **Duration:** Sean 10 min
 - **Can start:** now
 - **Waits on:** Sean's merge and release
-- **As of:** 2026-12-25 01:00
+- **As of:** 2026-12-25 01:31
 - **ID:** W007
 
 ### #2 The repo follows IVSG template v1.10
@@ -69,25 +69,9 @@ Next IDs: Q007 · S001 · W012 · D011 · T001 · B003 · L001 · R001
 - **As of:** 2026-12-25 00:52
 - **ID:** W009
 
-### #4 The library's next release brings its remaining fixes
-*AVAR_2026_12_25 prints two warnings about input-type names (request W011), gives 0 for an interval too long for the data, and replaces the interval list when it trims data. The last two are fixed in the library, not released.*
-- **Status:** Blocked
-- **Goal:** G1
-- **What:** A later library release with those fixes.
-- **Why:** A 0 can be taken for a real result, and the warnings for an error in one's own data.
-- **How:** The warnings were sent as request REQ_FAVAR_W011; the library's session named the other two itself.
-- **Then:** The next install brings the fixes by itself; Claude runs the tests and the demos, and corrects the README's Known Limits.
-- **Next by:** AllanVarianceClassLibrary
-- **Next:** Answer the request with a receipt.
-- **Sean's part:** Unattended: nothing here.
-- **Duration:** Claude 5 min, after the library's release
-- **Can start:** when the library has released the fix
-- **Waits on:** AllanVarianceClassLibrary: REQ_FAVAR_W011
-- **As of:** 2026-12-25 01:00
-- **ID:** W011
-
 ## Set aside for Sean
 *Steps that would prompt or need Sean's decision, collected during the unattended work of 2026-12-25.*
+- **Install the library's second release:** run `script_demo_FAVAR` once; it downloads AVAR_2026_12_25b by itself. Sean's yes to a download named only the first release. Until then five new test cases fail on this PC (favar 90003 and 90004; favarI 90003 to 90005).
 - **An odd old script:** `Functions/script_AVAR_SpeedOfFAVARalgorithms_DUP.m` looks like a trial copy (its "ordinary AVAR" timing measures something else). Keep or remove?
 
 ## Waiting on the user
@@ -113,6 +97,7 @@ Next IDs: Q007 · S001 · W012 · D011 · T001 · B003 · L001 · R001
 *Longer records of cards, by ID, when a card would grow too long.*
 
 ## Finished (newest first)
+- 2026-12-25 W011 The library's remaining errors and the warnings are fixed in AVAR_2026_12_25b; five new test cases show it (see git log). No receipt for REQ_FAVAR_W011 yet; the check was made here.
 - 2026-12-25 W010 The saved figures and numbers match today's code, wherever checked: the review page, section 3 (f03a02d).
 - 2026-12-25 W002 The library has a first GitHub release: FAVAR_2026_12_25, published by Sean from `main` (4e8c57b, pull request 2); a full release, marked Latest. Not tested: installing it through another repo's installer.
 - 2026-12-25 W003 The FAVAR-I comparison script runs to its end: it draws the noise plot itself, since the library removed `fcn_AVAR_plotNoiseSignal`. Checked with a copy of 2^10+1 samples (see git log).
