@@ -38,3 +38,17 @@ Affects: W003, W007, every `fcn_AVAR_` file here.
 ## D006 · 2026-12-24 23:22 ET · Sean Brennan (relayed by the Kit)
 The two 51 MB data files stay in git, as an approved exception.  ← Q003
 Affects: W005, style_exceptions.md.
+
+## D007 · 2026-12-25 00:04 ET · Sean Brennan (clicked in this repo's chat)
+"(A) After the fixes": the first FAVAR release waits until AllanVarianceClassLibrary has released its fixes and Claude has brought them here and tested them.  ← Q004
+Why: the first release then has none of the known errors (B001, B002).
+Affects: W002, W007.
+
+## D008 · 2026-12-25 00:11 ET · Sean Brennan (in this repo's chat); supersedes D007
+"Please prep for release, include that prep into next merge, then merge and release" and, asked whether to wait for the fixes: "Sean asked FAVAR to prep a merge and release, per Kit's suggestion above".  ← Q005
+Claude's reading: release now. The Kit's suggestion was to prepare the first release before the library's fixes, keep the four BUG cases switched off, and say so in the notes.
+Affects: W002, W007.
+
+## D009 · 2026-12-25 00:11 ET · Sean Brennan (clicked in this repo's chat)
+"(B) Keep them in": the release download includes the two 51 MB data files.  ← Q006
+Affects: W002.
