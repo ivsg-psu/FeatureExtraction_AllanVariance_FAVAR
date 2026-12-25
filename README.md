@@ -42,11 +42,13 @@ The ordinary method computes every average again from the raw data, which is slo
    git clone https://github.com/ivsg-psu/FeatureExtraction_AllanVariance_FAVAR
    ```
 
-3. In MATLAB, go to the repo's folder and put the functions on the path:
+3. In MATLAB, open the repo's folder and run the main script:
 
    ```matlab
-   addpath(fullfile(pwd,'Functions'))
+   script_demo_FAVAR
    ```
+
+   It puts the repo's folders on the MATLAB path, for this session, and opens a menu of short demos. Click a demo or type its number; press q to close the menu.
 
 4. Confirm that it works:
 
@@ -56,14 +58,19 @@ The ordinary method computes every average again from the raw data, which is slo
 
    It prints a "passed" line for each case and stops at an error if one fails.
 
-There is no installer, and no other library is needed.
+### Dependencies
+
+None: `dependencies.json` is an empty list, so the main script installs nothing and needs no internet connection.
 
 ## Repo Structure
 
+- `script_demo_FAVAR.m`: the main script. Run it first.
+- `DemoScripts/`: the demos in its menu.
 - `Functions/`: all functions, their test scripts, and the scripts that made the figures.
-- `Data/`: saved results that the plotting script loads. Two of these files are about 51 MB each.
-- `Images/`: the figures, as MATLAB `.fig` files and `.eps` files.
-- `Documents/`: working notes and records.
+- `Data/`: saved results that the plotting script and the speed demo load, described in `Data/README_DATA.md`. Two of these files are about 51 MB each.
+- `Images/`: the thesis figures, as MATLAB `.fig` files and `.eps` files, and the pictures used in the documents.
+- `Documents/`: an explanation of each demo, and working notes and records.
+- `Installer/`: the standard IVSG installer, a copy from DebugTools. It is not used while the list of dependencies is empty.
 
 ## Functions
 
@@ -81,6 +88,7 @@ There is no installer, and no other library is needed.
 - `fcn_AVAR_generateIrregularWhiteNoise`, `fcn_AVAR_generateIrregularRandomWalk`: make irregularly sampled test signals.
 - `fcn_AVAR_plotCompareAvar2`, `fcn_AVAR_plotDAVAR`, `fcn_AVAR_plotDAVARrelError`: plot the results.
 - `fcn_AVAR_checkInputsToFunctions`: checks inputs for the other functions.
+- `fcn_FAVAR_demoPanels`, `fcn_FAVAR_demoMenu`, `fcn_FAVAR_demoIcon`: play the demos. They are copies from the IVSG template.
 
 Type `help fcn_AVAR_favar` (or any other name) to see a function's inputs and outputs.
 
@@ -89,6 +97,17 @@ Type `help fcn_AVAR_favar` (or any other name) to see a function's inputs and ou
 - `script_test_fcn_AVAR_...`: the test scripts. The ones for the four fast functions check the numbers; the ones for the noise functions only run them and plot.
 - `script_AVAR_plotsForFAVAR`: makes the figures of the "Fast Allan Variance" chapter of Satya Prasad's thesis. Run it from the `Functions` folder.
 - `script_AVAR_SpeedOfFAVARalgorithms`: measures the speed of each method. It takes a long time, and it saves its results as `.mat` files in the current folder.
+
+### Demos
+
+These are drafts. Each plays as a series of panels with a short explanation:
+
+| Demo | Explanation |
+|---|---|
+| FAVAR gives the same Allan variance as the ordinary method | [accuracy](Documents/Documentation_FAVAR_DemoExplanation_accuracy.md) |
+| How much faster FAVAR is | [speed](Documents/Documentation_FAVAR_DemoExplanation_speed.md) |
+| The Allan variance of samples taken at irregular times | [irregular](Documents/Documentation_FAVAR_DemoExplanation_irregular.md) |
+| Follow a change in the noise with a sliding window | [slidingWindow](Documents/Documentation_FAVAR_DemoExplanation_slidingWindow.md) |
 
 ## Usage
 

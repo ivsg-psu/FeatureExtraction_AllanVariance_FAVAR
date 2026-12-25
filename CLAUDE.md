@@ -18,7 +18,7 @@
 ## Purpose
 MATLAB functions that compute Allan variance quickly (FAVAR, "Fast Allan Variance"): a recursive method for data whose length is a power of 2 plus 1, with versions for irregularly sampled data and for a sliding window, plus the ordinary slow versions to compare against (from Functions/fcn_AVAR_favar.m:4, fcn_AVAR_favarI.m:5, fcn_AVAR_dFavar.m:4, fcn_AVAR_avar.m:4).
 The plotting script makes the figures of the "Fast Allan Variance" chapter of Satya Prasad's thesis (from Functions/script_AVAR_plotsForFAVAR.m:3).
-**State:** `README.md` was rewritten from the code on 2026-12-24. First release: `FAVAR_2026_12_25` (`gh release list`, 2026-12-25). It has the known errors of B001 and B002.
+**State:** `README.md` was rewritten from the code on 2026-12-24. First release: `FAVAR_2026_12_25` (`gh release list`, 2026-12-25). It has the known errors of B001 and B002. The repo follows IVSG template v1.10 (from script_demo_FAVAR.m); its four demos are drafts (W009).
 **Shared functions are not fixed here:** the home of every `fcn_AVAR_` function is AllanVarianceClassLibrary; a confirmed error goes there as a request (D005).
 
 ## Start here
@@ -29,16 +29,16 @@ The plotting script makes the figures of the "Fast Allan Variance" chapter of Sa
 
 ## Commands
 The older scripts start with `clear all`, `close all`, `clc`, so never in the user's own MATLAB. The plotting and timing scripts have not been run by Claude; the comparison script was run only as a copy with 2^10+1 samples (its own 2^18+1 take very long).
-- Demo: none. The nearest thing is `script_AVAR_plotsForFAVAR`, run with `Functions/` as the current folder, since it adds `../Data` to the path (from Functions/script_AVAR_plotsForFAVAR.m:14).
-- Full test suite: no runner in the repo; run the 8 `Functions/script_test_fcn_*.m` one by one (all passed 2026-12-24, R2025b). The four for `favar`, `favarI`, `dFavar`, `dFavarI` check numbers; the four `generate*` ones only run and plot. Known failures are switched off under "BUG cases" (B001).
+- Demo: `script_demo_FAVAR` (sets the path, opens the menu). Hidden: set `MATLABFLAG_FAVAR_DEMO_MENU_RESPONSES` to `1|2|3|4|q` first (about 1 minute).
+- Thesis figures: `script_AVAR_plotsForFAVAR`, run with `Functions/` as the current folder, since it adds `../Data` to the path (from Functions/script_AVAR_plotsForFAVAR.m:14).
+- Full test suite: no runner in the repo; run the 11 `Functions/script_test_fcn_*.m` one by one. Three (`fcn_FAVAR_demo*`) test the demo tools copied from the template. The four for `favar`, `favarI`, `dFavar`, `dFavarI` check numbers; the four `generate*` ones only run and plot. Known failures are switched off under "BUG cases" (B001).
 - Timing figures: `script_AVAR_SpeedOfFAVARalgorithms`, a long run that writes files (see Gotchas) (from Functions/script_AVAR_SpeedOfFAVARalgorithms.m:24).
 - Rebuild: `script_AVAR_plotsForFAVAR` with `flag_data = false` recomputes the two `*_data.mat` files instead of loading them (from Functions/script_AVAR_plotsForFAVAR.m:16, :285, :342).
 
 ## Layout (only what differs from the profile's standard)
-- Repo root: no `script_demo_*` file and no installer (from the file list).
-- `Functions/`: 15 `fcn_AVAR_*` functions, 8 test scripts, 1 comparison script, 1 plotting script, 2 timing scripts (from the file list).
-- `Data/`: saved results the plotting script loads: `*_Speed.mat` (timings) and `*_data.mat` (sliding-window results). `README_DATA.md` is an unfilled template (from Functions/script_AVAR_plotsForFAVAR.m:77-129, :286, :343; Data/README_DATA.md).
-- `Images/`: thesis figures as `.eps`, `.fig` and one `.svg`, plus `favar_example.png` for the README (from the file list).
+- `Functions/`: 15 `fcn_AVAR_*` functions, 3 `fcn_FAVAR_demo*` tools (copies from the template: never edit them here), 11 test scripts, 1 comparison script, 1 plotting script, 2 timing scripts (from the file list).
+- `Data/`: saved results, described in `Data/README_DATA.md`.
+- `Images/`: thesis figures as `.eps`, `.fig` and one `.svg`, plus the pictures of the README and the demo explanations (rules: `Images/README_IMAGES.md`).
 
 ## Single sources ("one list in one place")
 - Input types and their error messages: `Functions/fcn_AVAR_checkInputsToFunctions.m` (no EDIT HERE block). Callers repeat the message text in `assert(strcmp(ME.message, ...))`, so a changed message must be changed in every caller too (from Functions/fcn_AVAR_favarI.m:66-88).   <!-- Other files point to the list instead of copying it (example: "what never goes to the student repo: README.md, 'What stays in this repo'"). -->
@@ -47,7 +47,7 @@ The older scripts start with `clear all`, `close all`, `clc`, so never in the us
 - Units: time in s, sampling frequency in Hz, white-noise power spectral density in unit^2 s, random-walk coefficient in unit/sqrt(s), where "unit" is whatever the signal is measured in (from Functions/script_AVAR_plotsForFAVAR.m:19-21). No spatial axes.
 - Correlation **interval** = a number of samples; correlation **time** = interval / sampling frequency, in s. `favar`, `favarI`, `dFavar`, `dFavarI` and `avar` take intervals; `avarI` takes times (from Functions/script_AVAR_plotsForFAVAR.m:163-164; fcn_AVAR_avarI.m:20).
 - Names end in `I` for irregularly sampled data (from Functions/fcn_AVAR_favarI.m:5).
-- The function prefix is `fcn_AVAR_`, not `fcn_FAVAR_` (from the file list).
+- The library's function prefix is `fcn_AVAR_`; `fcn_FAVAR_` is only for the demo tools (from the file list).
 
 ## Related repos
 - Change requests to any repo go to the shared folder `%USERPROFILE%\Desktop\Claude\Requests\<that repo>\`, never into that repo (skill `change-requests`, KIT-D052).   <!-- kit line: update_repo_kit.ps1 keeps it current -->

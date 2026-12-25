@@ -1,43 +1,29 @@
 # README_DATA.md
-Last update:  2022-07-08 by S. Brennan
+Last update:  2026-12-25 by S. Brennan (drafted with Claude)
 
-This readme is based on the IVSG README template in the repository: Errata_Tutorials_ReadmeTemplate. The goal of a readme is to guide users by providing information on how to get started, installations, Help and other information about your project. In IVSG, we typically edit markdown files (such as README.md) in Visual Code Studio (vscode) because it allows preview of the markdown. To see the preview in vscode, you can right-click on the editor Tab and select Open Preview (Ctrl+Shift+V) or use the Command Palette (Ctrl+Shift+P) to run the Markdown: Open Preview to the Side command (Ctrl+K V). In general, opening the preview to the side is easier to edit (Ctrl+K V).
+IVSG template: README_DATA v1.0 (2026-11-29)
 
 ## Description
 
-Explain what data exists in this area. Your description should explain concisely - in one paragraph - the reasons for the data: what does it contain? why was it saved? who created it? Which codes or methods created the data? when? how is it typically used? when was it last updated? what are the major releases of the data? 
+Saved results of the "Fast Allan Variance" chapter of Satya Prasad's thesis. They are kept because making them again takes very long.
 
-For lengthy explanations, use the wiki feature and link to it here at the bottom of the description.
+| File | What it holds | Made by | Used by |
+|---|---|---|---|
+| `FAVAR_Speed.mat` | seconds per call of AVAR (`std`) and FAVAR (`fast`), for 17 data lengths | `script_AVAR_SpeedOfFAVARalgorithms` | the plotting script, the speed demo |
+| `FAVARI_Speed.mat` | the same for AVAR-I and FAVAR-I, 16 data lengths, and the time to sort the samples (`preProc`) | the same script | the plotting script, the speed demo |
+| `DFAVAR_Speed.mat` | FAVAR (`std`) against D-FAVAR (`fast`), for 17 window lengths | the same script | the plotting script |
+| `DFAVARI_Speed.mat` | FAVAR-I (`std`) against D-FAVAR-I (`fast`), for 17 window lengths | the same script | the plotting script |
+| `DFAVAR_data.mat` (51 MB) | the Allan variance of 257,856 windows, 17 interval lengths each, by D-FAVAR and by FAVAR | `script_AVAR_plotsForFAVAR` with `flag_data = false` | the plotting script |
+| `DFAVARI_data.mat` (51 MB) | the same by D-FAVAR-I and FAVAR-I | the same script | the plotting script |
 
----
+The plotting script is `Functions/script_AVAR_plotsForFAVAR.m`. Not recorded: when and on which computer the timings were made.
 
-## Getting Started
+`answersSoFar_FAVAR_demo.mat` appears here once the demo menu has been used. It remembers which demos were shown, and git ignores it.
 
-* Which file should someone start with to see how the data is used?
+## Checked
 
-### Dependencies
+On 2026-12-25 these files were compared with the saved figures and with today's code: `Documents/Documentation_FAVAR_Review_2026-12-25.md`.
 
-* Codes which use this data?
-* Other data that must be installed?
-* Other codes that are needed to use the data?
+## Do not overwrite
 
-### Installing
-
-* The install instructios area should note:
-
-1. what type and version of software is needed? (MATLAB 2021a, ROS Kinetic, Ubuntu 20.04LTS, Windows 11?)
-2. what file to read first?
-3. what code to execute first?
-4. how does one know that the installation worked after unning the code?
-
-* Hopefully, this information is on the main README.md for your code repo.
-
-### Executing program
-* This area should explain how to run the code to see and confirm the data's integrity.
-
----
-## Help
-
-### Documentation
-
-- Tell the user where in the documentation to find information on how to use the data.
+The two scripts save into MATLAB's current folder. Run from this folder, they would replace these files.
