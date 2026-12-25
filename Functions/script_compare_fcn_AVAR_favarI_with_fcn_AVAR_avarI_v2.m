@@ -6,6 +6,12 @@
 % Questions or comments? szm888@psu.edu
 % Updated: 2022/02/15
 
+% REVISION HISTORY:
+%
+% 2026_12_25 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - In script_compare_fcn_AVAR_favarI_with_fcn_AVAR_avarI_v2
+%   % * Plots the noise signal here, since fcn_AVAR_plotNoiseSignal is gone
+
 %% Prepare workspace
 clear all %#ok<CLALL>
 close all
@@ -49,5 +55,11 @@ ireg_favar = fcn_AVAR_favarI(input_data, input_weights, ...
     list_of_correlation_intervals); % calculate allan variance of irregularly sampled data using FAVAR
 
 %% Plots for noise, allan variance
-fcn_AVAR_plotNoiseSignal(noise_signal,ireg_time_vector,12345); % Plot for noise signal
+noise_figure = figure(12345); % Plot for noise signal
+clf(noise_figure)
+noise_axes = axes(noise_figure);
+plot(noise_axes,ireg_time_vector,noise_signal,'b')
+grid(noise_axes,'on')
+ylabel(noise_axes,'Measurement [Unit]')
+xlabel(noise_axes,'Time [s]')
 fcn_AVAR_plotCompareAvar2('FAVAR-I',ireg_favar,'AVAR-I',ireg_avar,list_of_correlation_time,12346); % Plot for AVAR

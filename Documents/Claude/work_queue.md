@@ -1,5 +1,5 @@
-# Work queue: FAVAR   (updated 2026-12-24)
-Next IDs: Q004 · S001 · W008 · D007 · T001 · B003 · L001 · R001
+# Work queue: FAVAR   (updated 2026-12-25)
+Next IDs: Q005 · S001 · W008 · D007 · T001 · B003 · L001 · R001
 <!-- Kit v0.9. The kit's startup hook shows Claude this file from the top down to the Item notes, Finished or Done section, each line cut at about 260 characters: keep the important parts near the top, and every card shown (the start-up text ends with "cut for length" when it is not; long sections go below Item notes). The priorities are cards: skill session-handoff and its cards.md (template, fields, rules; Kit W084). Claude updates the ID ledger in the same edit that assigns an ID. -->
 
 ## Goals
@@ -15,45 +15,28 @@ Next IDs: Q004 · S001 · W008 · D007 · T001 · B003 · L001 · R001
 - **Interval list**: the averaging lengths, in samples, that the caller asks for: 1, 2, 4, ...
 
 ## Priorities
-*As of: 2026-12-24 23:26*
+*As of: 2026-12-25 00:01*
 *One card per open W- or T-item, ranked in the user's order (#1 first). Status is Now, Waiting, Paused, Blocked or Someday; Next by is the user's first name, Claude, or a repo. Fields and rules: skill session-handoff, cards.md.*
 
-### #1 The README describes FAVAR
-*The old README belonged to BreakDataIntoLaps. A new one, written from the code, is on the branch with the new tests; its example was run and its picture comes from that run.*
-- **Status:** Waiting
-- **Goal:** G1
-- **What:** Sean reviews the new README and merges the branch.
-- **Why:** Until the merge, a visitor on GitHub is still told to clone another repo.
-- **How:** One pull request holds the kit files, the README and the four test scripts.
-- **Then:** Claude asks about the first release.
-- **Next by:** Sean
-- **Next:** Review and merge branch `claude/2026-12-24-kit-add`.
-- **Sean's part:** Light: read the README, then merge.
-- **Duration:** Sean 10 min
-- **Can start:** now
-- **Waits on:** Sean's review
-- **As of:** 2026-12-24 23:26
-- **ID:** W001
-
-### #2 The library has a first GitHub release
-*There is none, so an installer that lists this repo stops. The plan is to release after the README and one FAVAR against AVAR test; both exist now, unmerged. Sean has not been asked yet.*
+### #1 The library has a first GitHub release
+*There is none, so an installer that lists this repo stops. The README and the FAVAR against AVAR tests are merged. The code still gives wrong numbers for some interval lists (B001); the library's fix is written but not released.*
 - **Status:** Waiting
 - **Goal:** G1
 - **What:** Publish a full release (not a pre-release).
 - **Why:** Without one, the installer of any repo that lists this library stops.
 - **How:** Claude prepares the release name and notes; Sean makes the release on GitHub.
 - **Then:** Other repos can list this one as a dependency.
-- **Next by:** Claude
-- **Next:** After the merge, ask Sean Q002 with the release notes ready.
-- **Sean's part:** Light: answer Q002, then paste the notes into GitHub.
+- **Next by:** Sean
+- **Next:** Answer Q004 (release after the library's fixes, or now).
+- **Sean's part:** Light: answer Q004, then paste the notes into GitHub.
 - **Duration:** Claude 5 min, Sean 5 min
-- **Can start:** after the merge of W001
-- **Waits on:** the merge of W001
-- **As of:** 2026-12-24 23:26
+- **Can start:** when Q004 is answered
+- **Waits on:** Q004
+- **As of:** 2026-12-25 00:01
 - **ID:** W002
 
-### #3 The shared functions' confirmed errors are fixed in their home library
-*Tests confirmed three errors in functions that belong to AllanVarianceClassLibrary (B001, B002). The request REQ_FAVAR_W007 was sent; it also asks for the missing plotting function.*
+### #2 The shared functions' confirmed errors are fixed in their home library
+*Tests confirmed three errors in functions that belong to AllanVarianceClassLibrary (B001, B002). The library took the request as its W008: all three are fixed and tested there on a branch, not merged and not released.*
 - **Status:** Blocked
 - **Goal:** G2
 - **What:** Get a release of AllanVarianceClassLibrary with the fixes.
@@ -61,36 +44,19 @@ Next IDs: Q004 · S001 · W008 · D007 · T001 · B003 · L001 · R001
 - **How:** Sent as a request, since shared functions are not fixed here (D005).
 - **Then:** Claude brings the fixed functions here and switches on the four BUG cases.
 - **Next by:** AllanVarianceClassLibrary
-- **Next:** Answer the request with a receipt.
-- **Sean's part:** Unattended: nothing here; the library's release is made in its own session.
+- **Next:** Release the fixes, then add Done to the receipt.
+- **Sean's part:** Light: merge and release in the library's own session.
 - **Duration:** Claude 10 min, after the library's release
 - **Can start:** when the library has released the fixes
-- **Waits on:** AllanVarianceClassLibrary: REQ_FAVAR_W007
-- **As of:** 2026-12-24 23:26
+- **Waits on:** AllanVarianceClassLibrary: REQ_FAVAR_W007 (Taken 2026-12-24 23:38)
+- **As of:** 2026-12-25 00:01
 - **ID:** W007
-
-### #4 The FAVAR-I comparison script runs to its end
-*`script_compare_fcn_AVAR_favarI_with_fcn_AVAR_avarI_v2.m` line 52 calls `fcn_AVAR_plotNoiseSignal`. MATLAB confirms that this function is not in this repo.*
-- **Status:** Blocked
-- **Goal:** G2
-- **What:** Add the function, or drop the call.
-- **Why:** The script cannot draw its comparison plot, which comes after the missing call.
-- **How:** The request REQ_FAVAR_W007 asks whether the library has the function.
-- **Then:** Claude makes the change on a branch.
-- **Next by:** AllanVarianceClassLibrary
-- **Next:** Say whether it has the function.
-- **Sean's part:** Light: review the branch.
-- **Duration:** Claude 5 min, Sean 2 min
-- **Can start:** when the library has answered
-- **Waits on:** AllanVarianceClassLibrary: REQ_FAVAR_W007
-- **As of:** 2026-12-24 23:26
-- **ID:** W003
 
 ## Waiting on the user
 *Only what is still undecided or untested; answered items come off as soon as they are read. A BUG answer closes the test and the fix becomes a card.*
 ### Questions
 *Self-contained: files, items, options (recommended first), what each leads to.*
-- **Q002** (to be asked after the merge) When should FAVAR get its first GitHub release? It has none, so installers that list it stop (W002). (A) After the README is replaced and one FAVAR against AVAR test passes. (B) Now, as the code stands, so installers work at once. (C) No release: no other repo is meant to install FAVAR.
+- **Q004** (replaces Q002, which was never put to Sean) When should FAVAR get its first GitHub release? It has none, so installers that list it stop (W002). (A) After AllanVarianceClassLibrary releases its fixes and Claude brings them here: the first release then has no known wrong numbers. (B) Now, with the interval-list error named in the notes; a second release follows with the fixes. (C) No release: no other repo is meant to install FAVAR.
 
 ### Tests to run
 *T-step ranges and the design file they are in.*
@@ -109,6 +75,8 @@ Next IDs: Q004 · S001 · W008 · D007 · T001 · B003 · L001 · R001
 *Longer records of cards, by ID, when a card would grow too long.*
 
 ## Finished (newest first)
+- 2026-12-25 W003 The FAVAR-I comparison script runs to its end: it draws the noise plot itself, since the library removed `fcn_AVAR_plotNoiseSignal`. Checked with a copy of 2^10+1 samples (see git log).
+- 2026-12-24 W001 The README describes FAVAR: reviewed and merged by Sean (2aaeb95, pull request 1).
 - 2026-12-24 W004 Tests that fail when a fast algorithm gives a wrong number: four new scripts, all passing (see git log). Left open: the script names in the function headers, since the functions belong to AllanVarianceClassLibrary.
 - 2026-12-24 W005 The two 51 MB data files stay in git, recorded in `style_exceptions.md` (D006).
 - 2026-12-24 W006 FAVAR-I's message mismatch: confirmed by test, now B002 and part of W007.

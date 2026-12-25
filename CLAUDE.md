@@ -18,7 +18,7 @@
 ## Purpose
 MATLAB functions that compute Allan variance quickly (FAVAR, "Fast Allan Variance"): a recursive method for data whose length is a power of 2 plus 1, with versions for irregularly sampled data and for a sliding window, plus the ordinary slow versions to compare against (from Functions/fcn_AVAR_favar.m:4, fcn_AVAR_favarI.m:5, fcn_AVAR_dFavar.m:4, fcn_AVAR_avar.m:4).
 The plotting script makes the figures of the "Fast Allan Variance" chapter of Satya Prasad's thesis (from Functions/script_AVAR_plotsForFAVAR.m:3).
-**State:** `README.md` was rewritten from the code on 2026-12-24 and waits for Sean's review (W001). No GitHub release yet (`gh release list`, 2026-12-24; W002).
+**State:** `README.md` was rewritten from the code on 2026-12-24. No GitHub release yet (`gh release list`, 2026-12-25; W002).
 **Shared functions are not fixed here:** the home of every `fcn_AVAR_` function is AllanVarianceClassLibrary; a confirmed error goes there as a request (D005).
 
 ## Start here
@@ -28,7 +28,7 @@ The plotting script makes the figures of the "Fast Allan Variance" chapter of Sa
 - Using the Claude app instead of Claude Code: paste `Documents/Claude/claude_app_project_instructions.md` into the app project's instructions.
 
 ## Commands
-The older scripts start with `clear all`, `close all`, `clc`, so never in the user's own MATLAB. The plotting, timing and comparison scripts have not been run by Claude.
+The older scripts start with `clear all`, `close all`, `clc`, so never in the user's own MATLAB. The plotting and timing scripts have not been run by Claude; the comparison script was run only as a copy with 2^10+1 samples (its own 2^18+1 take very long).
 - Demo: none. The nearest thing is `script_AVAR_plotsForFAVAR`, run with `Functions/` as the current folder, since it adds `../Data` to the path (from Functions/script_AVAR_plotsForFAVAR.m:14).
 - Full test suite: no runner in the repo; run the 8 `Functions/script_test_fcn_*.m` one by one (all passed 2026-12-24, R2025b). The four for `favar`, `favarI`, `dFavar`, `dFavarI` check numbers; the four `generate*` ones only run and plot. Known failures are switched off under "BUG cases" (B001).
 - Timing figures: `script_AVAR_SpeedOfFAVARalgorithms`, a long run that writes files (see Gotchas) (from Functions/script_AVAR_SpeedOfFAVARalgorithms.m:24).
@@ -51,8 +51,7 @@ The older scripts start with `clear all`, `close all`, `clc`, so never in the us
 
 ## Related repos
 - Change requests to any repo go to the shared folder `%USERPROFILE%\Desktop\Claude\Requests\<that repo>\`, never into that repo (skill `change-requests`, KIT-D052).   <!-- kit line: update_repo_kit.ps1 keeps it current -->
-- None named by the code: every `fcn_` call is to a `fcn_AVAR_` function, and `dependencies.json` is an empty list (from dependencies.json; a search of Functions/). One called function is not here: `fcn_AVAR_plotNoiseSignal` (W003).
-- AllanVarianceClassLibrary: the home of the shared `fcn_AVAR_` functions (D005); this repo holds copies. Not checked: whether the copies are identical. Open request: REQ_FAVAR_W007.
+- None named by the code: every `fcn_` call is to a `fcn_AVAR_` function, and `dependencies.json` is an empty list (from dependencies.json; a search of Functions/).- AllanVarianceClassLibrary: the home of the shared `fcn_AVAR_` functions (D005); this repo holds copies. Not checked: whether the copies are identical. Open request: REQ_FAVAR_W007.
 - MAFilter, FIRandIIRfilters: not mentioned in the code (from a search of Functions/).
 
 ## Glossary

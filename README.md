@@ -123,7 +123,6 @@ White noise dominates on the left, where the curve falls; the random walk domina
 
 - **Data length:** the fast methods need 2^p + 1 samples. `fcn_AVAR_favar` does not check this. `fcn_AVAR_favarI` cuts the data to fit, and then also replaces the list of intervals, with only a warning.
 - **List of intervals:** use 1, 2, 4, 8, ... without gaps, starting at 1. Tested on 2026-12-24: a list that starts at 4 gives wrong numbers from `fcn_AVAR_favar` and `fcn_AVAR_favarI` with no message, and a list that does not start at 1 stops `fcn_AVAR_dFavar` and `fcn_AVAR_dFavarI` with an error.
-- `script_compare_fcn_AVAR_favarI_with_fcn_AVAR_avarI_v2` calls `fcn_AVAR_plotNoiseSignal`, which is not in this repo, so it cannot run to its end.
 
 These functions are shared with the AllanVarianceClassLibrary repo, where fixes to them are made.
 
