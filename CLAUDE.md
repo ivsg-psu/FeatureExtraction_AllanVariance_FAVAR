@@ -70,5 +70,6 @@ The older scripts start with `clear all`, `close all`, `clc`, so never in the us
 - `script_AVAR_SpeedOfFAVARalgorithms_DUP` is not a plain copy: its "standard AVAR" timing measures a mean-square calculation instead, and its first save is commented out (from its lines 55-66).
 - `dFavar` and `dFavarI` keep their state between calls: `clear` the function before each new data set. The first call takes 2^p + 1 samples, later calls one more (the sample that leaves the window) (from Functions/fcn_AVAR_dFavar.m:33; script_AVAR_plotsForFAVAR.m:291-300).
 - Interval lists: each twice the one before, starting at any power of 2; a list with a gap prints a message and then stops, since no output is set (test case 90002).
+- An interval longer than (N - 1)/2 gives 0 from `favar` and `avar` with no message, NaN from `favarI` (run 2026-12-25 with AVAR_2026_12_25; the library has a fix, not released yet).
 - `favar` and `favarI` trim data of another length and then replace the caller's list of intervals; the warning names only the data (from the library's fcn_AVAR_favar.m).
 - The noise functions use `normrnd`, which needs the Statistics and Machine Learning Toolbox (from Functions/fcn_AVAR_generateWhiteNoise.m:110; MATLAB's own dependency report, 2026-12-24).

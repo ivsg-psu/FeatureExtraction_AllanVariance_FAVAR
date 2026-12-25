@@ -147,6 +147,7 @@ White noise dominates on the left, where the curve falls; the random walk domina
 
 - **Data length:** the fast methods need 2^p + 1 samples. `fcn_AVAR_favar` and `fcn_AVAR_favarI` cut other data to fit, and then also replace your list of intervals; the warning names only the data.
 - **List of intervals:** each must be twice the one before, such as 1, 2, 4, 8. The list may start at any power of 2. A list with a gap is refused with a message.
+- **Longest interval:** use at most (N - 1)/2 for N samples. For a longer one, `fcn_AVAR_favar` and `fcn_AVAR_avar` give 0 with no message, and `fcn_AVAR_favarI` gives NaN. The 0 is not a result.
 - **Speed:** the library checks its inputs at every call, which adds about 0.03 ms for short data. For `fcn_AVAR_dFavar` with long windows it can more than double the time of a call, which is still far less than computing the window again. The saved timings were made before these checks were added.
 - **Warnings about a "type text":** the functions for irregular samples may print two such warnings from DebugTools. They do not affect the results.
 
@@ -158,7 +159,7 @@ Distributed under the MIT License. See `LICENSE` for more information.
 
 ## Release Versions
 
-- `FAVAR_2026_12_25b`: correct results for every accepted list of intervals. The core functions come from AllanVarianceClassLibrary, installed by the new main script `script_demo_FAVAR`, which also has four draft demos.
+- `FAVAR_2026_12_25b`: correct results for lists of intervals that start above 2; lists with a gap are refused. The core functions come from AllanVarianceClassLibrary, installed by the new main script `script_demo_FAVAR`, which also has four draft demos.
 - `FAVAR_2026_12_25`: first release. The six Allan variance functions, their supporting functions, and tests of the four fast ones. Do not use it with a list of intervals that starts above 2 or has a gap: it gives wrong numbers with no message.
 
 ## Contact

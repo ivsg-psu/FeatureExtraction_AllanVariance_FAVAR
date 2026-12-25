@@ -110,6 +110,10 @@ Sean approved the download at 12:56 AM on 2026-12-25. The standard installer the
 - **D-FAVAR:** the checks look at the whole window at every sample, so at the longest window a call takes about 2.4 times as long as before. It is still about 50 times faster than FAVAR there; with the old copies it was about 127 times. So `dfavarVSfavar.fig` describes the method, not the library's default speed.
 - The library's functions skip the checks when -1 is given as the last input. That was read in the code, not timed.
 
+**Still wrong in this library release** (named by the library's own session, fixed there after the release, not released yet):
+- An interval too long for the data gives 0 with no message. Confirmed here with 17 samples and an interval of 16: `fcn_AVAR_favar` and `fcn_AVAR_avar` give 0, `fcn_AVAR_favarI` gives NaN. The README warns of it.
+- Data of another length than 2^p + 1 is trimmed, and the list of intervals is then replaced (read in the code, not run).
+
 **Found on the way:** `fcn_AVAR_avarI` and `fcn_AVAR_irregular2regularWeightedData` make DebugTools print two warnings about input-type names, also in the demo of irregular samples. The results are right. Sent to the library as REQ_FAVAR_W011.
 
 ## Open questions

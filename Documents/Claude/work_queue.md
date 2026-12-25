@@ -69,14 +69,14 @@ Next IDs: Q007 · S001 · W012 · D011 · T001 · B003 · L001 · R001
 - **As of:** 2026-12-25 00:52
 - **ID:** W009
 
-### #4 The library's input checks print no warnings
-*With AVAR_2026_12_25, `fcn_AVAR_avarI` makes DebugTools print two warnings about input-type names, also in the demo of irregular samples. The results are right.*
+### #4 The library's next release brings its remaining fixes
+*AVAR_2026_12_25 prints two warnings about input-type names (request W011), gives 0 for an interval too long for the data, and replaces the interval list when it trims data. The last two are fixed in the library, not released.*
 - **Status:** Blocked
 - **Goal:** G1
-- **What:** A later library release with input-type names that DebugTools reads.
-- **Why:** A user may take the warnings for an error in their own data.
-- **How:** Sent as request REQ_FAVAR_W011.
-- **Then:** The next install brings the fix by itself; Claude checks the demo.
+- **What:** A later library release with those fixes.
+- **Why:** A 0 can be taken for a real result, and the warnings for an error in one's own data.
+- **How:** The warnings were sent as request REQ_FAVAR_W011; the library's session named the other two itself.
+- **Then:** The next install brings the fixes by itself; Claude runs the tests and the demos, and corrects the README's Known Limits.
 - **Next by:** AllanVarianceClassLibrary
 - **Next:** Answer the request with a receipt.
 - **Sean's part:** Unattended: nothing here.
