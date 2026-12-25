@@ -38,3 +38,8 @@ Affects: W003, W007, every `fcn_AVAR_` file here.
 ## D006 · 2026-12-24 23:22 ET · Sean Brennan (relayed by the Kit)
 The two 51 MB data files stay in git, as an approved exception.  ← Q003
 Affects: W005, style_exceptions.md.
+
+## D007 · 2026-12-25 00:04 ET · Sean Brennan (clicked in this repo's chat)
+"(A) After the fixes": the first FAVAR release waits until AllanVarianceClassLibrary has released its fixes and Claude has brought them here and tested them.  ← Q004
+Why: the first release then has none of the known errors (B001, B002).
+Affects: W002, W007.

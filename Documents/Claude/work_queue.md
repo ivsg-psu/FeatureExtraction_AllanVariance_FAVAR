@@ -1,5 +1,5 @@
 # Work queue: FAVAR   (updated 2026-12-25)
-Next IDs: Q005 · S001 · W008 · D007 · T001 · B003 · L001 · R001
+Next IDs: Q005 · S001 · W008 · D008 · T001 · B003 · L001 · R001
 <!-- Kit v0.9. The kit's startup hook shows Claude this file from the top down to the Item notes, Finished or Done section, each line cut at about 260 characters: keep the important parts near the top, and every card shown (the start-up text ends with "cut for length" when it is not; long sections go below Item notes). The priorities are cards: skill session-handoff and its cards.md (template, fields, rules; Kit W084). Claude updates the ID ledger in the same edit that assigns an ID. -->
 
 ## Goals
@@ -15,7 +15,7 @@ Next IDs: Q005 · S001 · W008 · D007 · T001 · B003 · L001 · R001
 - **Interval list**: the averaging lengths, in samples, that the caller asks for: 1, 2, 4, ...
 
 ## Priorities
-*As of: 2026-12-25 00:01*
+*As of: 2026-12-25 00:04*
 *One card per open W- or T-item, ranked in the user's order (#1 first). Status is Now, Waiting, Paused, Blocked or Someday; Next by is the user's first name, Claude, or a repo. Fields and rules: skill session-handoff, cards.md.*
 
 ### #1 The library has a first GitHub release
@@ -26,13 +26,13 @@ Next IDs: Q005 · S001 · W008 · D007 · T001 · B003 · L001 · R001
 - **Why:** Without one, the installer of any repo that lists this library stops.
 - **How:** Claude prepares the release name and notes; Sean makes the release on GitHub.
 - **Then:** Other repos can list this one as a dependency.
-- **Next by:** Sean
-- **Next:** Answer Q004 (release after the library's fixes, or now).
-- **Sean's part:** Light: answer Q004, then paste the notes into GitHub.
+- **Next by:** Claude
+- **Next:** Once the fixed functions are here, tested and merged, prepare the release name and notes (D007).
+- **Sean's part:** Light: paste the notes into GitHub.
 - **Duration:** Claude 5 min, Sean 5 min
-- **Can start:** when Q004 is answered
-- **Waits on:** Q004
-- **As of:** 2026-12-25 00:01
+- **Can start:** after the library's fixes are merged here (W007)
+- **Waits on:** W007, the library's fixes
+- **As of:** 2026-12-25 00:04
 - **ID:** W002
 
 ### #2 The shared functions' confirmed errors are fixed in their home library
@@ -56,7 +56,7 @@ Next IDs: Q005 · S001 · W008 · D007 · T001 · B003 · L001 · R001
 *Only what is still undecided or untested; answered items come off as soon as they are read. A BUG answer closes the test and the fix becomes a card.*
 ### Questions
 *Self-contained: files, items, options (recommended first), what each leads to.*
-- **Q004** (replaces Q002, which was never put to Sean) When should FAVAR get its first GitHub release? It has none, so installers that list it stop (W002). (A) After AllanVarianceClassLibrary releases its fixes and Claude brings them here: the first release then has no known wrong numbers. (B) Now, with the interval-list error named in the notes; a second release follows with the fixes. (C) No release: no other repo is meant to install FAVAR.
+- none
 
 ### Tests to run
 *T-step ranges and the design file they are in.*
