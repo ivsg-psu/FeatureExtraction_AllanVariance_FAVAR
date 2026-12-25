@@ -15,27 +15,10 @@ Next IDs: Q007 · S001 · W008 · D010 · T001 · B003 · L001 · R001
 - **Interval list**: the averaging lengths, in samples, that the caller asks for: 1, 2, 4, ...
 
 ## Priorities
-*As of: 2026-12-25 00:11*
+*As of: 2026-12-25 00:19*
 *One card per open W- or T-item, ranked in the user's order (#1 first). Status is Now, Waiting, Paused, Blocked or Someday; Next by is the user's first name, Claude, or a repo. Fields and rules: skill session-handoff, cards.md.*
 
-### #1 The library has a first GitHub release
-*There is none, so an installer that lists this repo stops. Sean chose to release now (D008), before the library's fixes; the notes name the interval-list errors (B001). The name is FAVAR_2026_12_25.*
-- **Status:** Waiting
-- **Goal:** G1
-- **What:** Publish a full release (not a pre-release).
-- **Why:** Without one, the installer of any repo that lists this library stops.
-- **How:** Claude prepares the release name and notes; Sean makes the release on GitHub.
-- **Then:** Other repos can list this one as a dependency; Claude checks with `gh release list`.
-- **Next by:** Sean
-- **Next:** Merge branch `claude/2026-12-25-compare-script`, then publish the release from `main`.
-- **Sean's part:** Light: one merge, then paste the notes into GitHub.
-- **Duration:** Sean 5 min
-- **Can start:** now
-- **Waits on:** Sean's merge and release
-- **As of:** 2026-12-25 00:11
-- **ID:** W002
-
-### #2 The shared functions' confirmed errors are fixed in their home library
+### #1 The shared functions' confirmed errors are fixed in their home library
 *Tests confirmed three errors in functions that belong to AllanVarianceClassLibrary (B001, B002). The library took the request as its W008: all three are fixed and tested there on a branch, not merged and not released.*
 - **Status:** Blocked
 - **Goal:** G2
@@ -75,6 +58,7 @@ Next IDs: Q007 · S001 · W008 · D010 · T001 · B003 · L001 · R001
 *Longer records of cards, by ID, when a card would grow too long.*
 
 ## Finished (newest first)
+- 2026-12-25 W002 The library has a first GitHub release: FAVAR_2026_12_25, published by Sean from `main` (4e8c57b, pull request 2); a full release, marked Latest. Not tested: installing it through another repo's installer.
 - 2026-12-25 W003 The FAVAR-I comparison script runs to its end: it draws the noise plot itself, since the library removed `fcn_AVAR_plotNoiseSignal`. Checked with a copy of 2^10+1 samples (see git log).
 - 2026-12-24 W001 The README describes FAVAR: reviewed and merged by Sean (2aaeb95, pull request 1).
 - 2026-12-24 W004 Tests that fail when a fast algorithm gives a wrong number: four new scripts, all passing (see git log). Left open: the script names in the function headers, since the functions belong to AllanVarianceClassLibrary.
