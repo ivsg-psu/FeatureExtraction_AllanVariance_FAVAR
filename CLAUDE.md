@@ -51,7 +51,8 @@ The older scripts start with `clear all`, `close all`, `clc`, so never in the us
 
 ## Related repos
 - Change requests to any repo go to the shared folder `%USERPROFILE%\Desktop\Claude\Requests\<that repo>\`, never into that repo (skill `change-requests`, KIT-D052).   <!-- kit line: update_repo_kit.ps1 keeps it current -->
-- None named by the code: every `fcn_` call is to a `fcn_AVAR_` function, and `dependencies.json` is an empty list (from dependencies.json; a search of Functions/).- AllanVarianceClassLibrary: the home of the shared `fcn_AVAR_` functions (D005); this repo holds copies. Not checked: whether the copies are identical. Open request: REQ_FAVAR_W007.
+- None named by the code: every `fcn_` call is to a `fcn_AVAR_` function, and `dependencies.json` is an empty list (from dependencies.json; a search of Functions/).
+- AllanVarianceClassLibrary: the home of the shared `fcn_AVAR_` functions (D005); this repo holds copies. Its release AVAR_2026_12_25 has the fixes for B001 and B002 (from its receipt for REQ_FAVAR_W007); taking them over is W007.
 - MAFilter, FIRandIIRfilters: not mentioned in the code (from a search of Functions/).
 
 ## Glossary
