@@ -1,5 +1,5 @@
-# Work queue: FAVAR   (updated 2026-12-25)
-Next IDs: Q007 · S001 · W012 · D011 · T001 · B003 · L001 · R001
+# Work queue: FAVAR   (updated 2026-12-29)
+Next IDs: Q007 · S001 · W013 · D011 · T001 · B003 · L001 · R001
 <!-- Kit v0.9. The kit's startup hook shows Claude this file from the top down to the Item notes, Finished or Done section, each line cut at about 260 characters: keep the important parts near the top, and every card shown (the start-up text ends with "cut for length" when it is not; long sections go below Item notes). The priorities are cards: skill session-handoff and its cards.md (template, fields, rules; Kit W084). Claude updates the ID ledger in the same edit that assigns an ID. -->
 
 ## Goals
@@ -97,6 +97,7 @@ Next IDs: Q007 · S001 · W012 · D011 · T001 · B003 · L001 · R001
 *Longer records of cards, by ID, when a card would grow too long.*
 
 ## Finished (newest first)
+- 2026-12-29 W012 Answered REQ_0_AllanVarianceRoot_W002: checked FAVAR's row in the overview of the Allan variance repos. No code changed.
 - 2026-12-25 W011 The library's remaining errors and the warnings are fixed in AVAR_2026_12_25b; five new test cases show it (see git log). No receipt for REQ_FAVAR_W011 yet; the check was made here.
 - 2026-12-25 W010 The saved figures and numbers match today's code, wherever checked: the review page, section 3 (f03a02d).
 - 2026-12-25 W002 The library has a first GitHub release: FAVAR_2026_12_25, published by Sean from `main` (4e8c57b, pull request 2); a full release, marked Latest. Not tested: installing it through another repo's installer.
